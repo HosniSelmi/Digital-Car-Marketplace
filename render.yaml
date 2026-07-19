@@ -1,0 +1,58 @@
+services:
+  - type: web
+    name: drivetrust-api
+    env: node
+    region: frankfurt
+    plan: free
+    buildCommand: cd server && npm install
+    startCommand: cd server && npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: DB_HOST
+        fromDatabase:
+          name: drivetrust-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: drivetrust-db
+          property: port
+      - key: DB_USER
+        fromDatabase:
+          name: drivetrust-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: drivetrust-db
+          property: password
+      - key: DB_NAME
+        fromDatabase:
+          name: drivetrust-db
+          property: database
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+
+  - type: web
+    name: drivetrust-client
+    env: static
+    region: frankfurt
+    buildCommand: cd client && npm install && npm run build
+    staticPublishPath: client/dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          name: drivetrust-api
+          type: web
+          property: url
+
+databases:
+  - name: drivetrust-db
+    region: frankfurt
+    plan: free
+    databaseName: car_marketplace
+    ipAllowList: []
+    postgresMajorVersion: 16

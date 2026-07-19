@@ -1,0 +1,34 @@
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const sequelize = require('./config/database');
+const Car = require('./models/Car');
+const Offer = require('./models/Offer');
+
+const app = express();
+
+app.use(cors({
+  origin: process.env.CLIENT_URL || '*',
+  methods: ['GET', 'POST'],
+}));
+app.use(express.json());
+
+app.use('/api/cars', require('./routes/cars'));
+app.use('/api/offers', require('./routes/offers'));
+app.use('/api/auth', require('./routes/auth'));
+
+const PORT = process.env.PORT || 5000;
+
+async function start() {
+  try {
+    await sequelize.authenticate();
+    console.log('MySQL connected');
+    await sequelize.sync({ alter: true });
+    console.log('Tables synced');
+    app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+  } catch (err) {
+    console.error('DB error:', err);
+  }
+}
+
+start();
