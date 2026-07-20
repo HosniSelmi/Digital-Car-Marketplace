@@ -20,6 +20,17 @@ app.use('/api/auth', require('./routes/auth'));
 const PORT = process.env.PORT || 5000;
 
 async function start() {
+  if (process.env.DATABASE_URL) {
+    const sanitized = process.env.DATABASE_URL.replace(/\/\/[^:]+:[^@]+@/, '//user:pass@');
+    console.log('DATABASE_URL is set:', sanitized);
+  } else {
+    console.log('DATABASE_URL is NOT set. Using:', {
+      host: process.env.DB_HOST || 'localhost',
+      port: process.env.DB_PORT || 5432,
+      database: process.env.DB_NAME || 'car_marketplace',
+      user: process.env.DB_USER || 'postgres',
+    });
+  }
   try {
     await sequelize.authenticate();
     console.log('Database connected');

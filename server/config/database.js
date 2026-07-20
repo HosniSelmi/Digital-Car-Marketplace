@@ -15,6 +15,7 @@ const sequelize = process.env.DATABASE_URL
       dialectOptions: {
         ssl: { require: true, rejectUnauthorized: false },
       },
+      pool: { max: 1, min: 0, acquire: 15000, idle: 5000 },
     })
   : new Sequelize(
       process.env.DB_NAME || 'car_marketplace',
