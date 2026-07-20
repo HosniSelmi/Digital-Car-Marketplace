@@ -52,10 +52,8 @@ async function seed() {
   try {
     await sequelize.authenticate();
     console.log('DB connected');
-    await sequelize.query('SET FOREIGN_KEY_CHECKS = 0');
-    await Offer.drop();
-    await Car.drop();
-    await sequelize.query('SET FOREIGN_KEY_CHECKS = 1');
+    await Offer.drop({ cascade: true });
+    await Car.drop({ cascade: true });
     await sequelize.sync();
     console.log('Tables recreated');
     await Car.bulkCreate(cars);

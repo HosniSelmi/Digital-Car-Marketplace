@@ -17,7 +17,7 @@ Clients can browse cars, search by make/model/price, and submit purchase offers.
 ### Prerequisites
 
 - **Node.js** >= 18
-- **PostgreSQL** running on port 5432
+- **PostgreSQL** running on port 5432 (or use the free Render PostgreSQL DB even in dev)
 
 ### Setup
 
