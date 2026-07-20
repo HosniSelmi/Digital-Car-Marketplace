@@ -4,15 +4,18 @@ require('dotenv').config();
 const common = {
   dialect: 'postgres',
   logging: false,
-  dialectOptions: {
-    ssl: process.env.DB_SSL === 'true'
-      ? { require: true, rejectUnauthorized: false }
-      : false,
-  },
+  dialectOptions: process.env.DB_SSL === 'true'
+    ? { ssl: { require: true, rejectUnauthorized: false } }
+    : {},
 };
 
 const sequelize = process.env.DATABASE_URL
-  ? new Sequelize(process.env.DATABASE_URL, common)
+  ? new Sequelize(process.env.DATABASE_URL, {
+      ...common,
+      dialectOptions: {
+        ssl: { require: true, rejectUnauthorized: false },
+      },
+    })
   : new Sequelize(
       process.env.DB_NAME || 'car_marketplace',
       process.env.DB_USER || 'postgres',
