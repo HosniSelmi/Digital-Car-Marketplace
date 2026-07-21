@@ -19,10 +19,10 @@ export default function Navbar() {
       <div className="flex justify-between items-center px-margin-desktop w-full max-w-container-max mx-auto h-full">
         <Link to="/" className="text-display-lg-mobile font-bold text-primary">DriveTrust</Link>
         <div className="hidden md:flex items-center gap-8">
-          <a className="text-body-md text-secondary hover:text-primary transition-colors" href="#">Inventory</a>
+          {/* <a className="text-body-md text-secondary hover:text-primary transition-colors" href="#">Inventory</a>
           <a className="text-body-md text-secondary hover:text-primary transition-colors" href="#">Financing</a>
           <a className="text-body-md text-secondary hover:text-primary transition-colors" href="#">Sell/Trade</a>
-          <a className="text-body-md text-secondary hover:text-primary transition-colors" href="#">Reviews</a>
+          <a className="text-body-md text-secondary hover:text-primary transition-colors" href="#">Reviews</a> */}
         </div>
         <div className="flex items-center gap-4">
           <Link to="/admin/login" className="p-2 text-secondary hover:bg-surface-container-low rounded-full transition-colors" title="Admin">
