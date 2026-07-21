@@ -70,7 +70,7 @@ async function start() {
 
     const count = await Car.count();
     if (count < seedCars.length) {
-      await Car.destroy({ truncate: true });
+      await Car.destroy({ truncate: { cascade: true } });
       await Car.bulkCreate(seedCars);
       console.log(`Database reseeded with ${seedCars.length} cars`);
     }
