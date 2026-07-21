@@ -36,7 +36,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="max-w-container-max mx-auto px-margin-desktop py-8 border-t border-outline-variant/30 text-center">
-        <p className="text-body-md text-on-surface-variant">&copy; 2024 DriveTrust Automotive. All rights reserved. Licensed Dealer.</p>
+        <p className="text-body-md text-on-surface-variant">&copy; 2026 DriveTrust. Developed by Mohamed Hosni Selmi.</p>
       </div>
     </footer>
   );
